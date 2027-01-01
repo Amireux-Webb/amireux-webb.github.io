@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weibo Wang</title>
+<meta name="description" content="Weibo Wang is a PhD student at Shanghai Jiao Tong University and Shanghai Innovation Institute, working on wireless networking for low Earth orbit satellites.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 23Q16 11 30 23' fill='none' stroke='%2386868b' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='10' r='4' fill='%2306c'/%3E%3C/svg%3E">
+<script>
+/* Runs before the first paint, so a saved theme or a #zh link never flashes the wrong version */
+try { const saved = localStorage.getItem('theme'); if (saved) document.documentElement.dataset.theme = saved; } catch {}
+if (location.hash === '#zh') document.documentElement.lang = 'zh-Hans';
+</script>
+<style>
+/* Each colour is light-dark(light theme, dark theme). The page follows the system until the visitor picks one. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #000);
+  --ink: light-dark(#1d1d1f, #f5f5f7);
+  --gray: light-dark(#6e6e73, #86868b);
+  --line: light-dark(#d2d2d7, #424245);
+  --fill: light-dark(#f5f5f7, #1d1d1f);
+  --link: light-dark(#06c, #2997ff);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Both languages are in the page; only the one named by <html lang> is shown */
+:root:lang(en) .zh, :root:lang(zh) .en { display: none; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Roboto, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 784px; margin: 0 auto; padding: 20px 24px 56px; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 3px; }
+
+/* Language and theme switches */
+.switches { display: flex; justify-content: flex-end; gap: 4px; margin-right: -9px; }
+.switch { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--gray); font: inherit; font-size: 15px; letter-spacing: 0; cursor: pointer; }
+.switch:hover { background: var(--fill); color: var(--ink); text-decoration: none; }
+.switch:focus-visible { outline: 3px solid var(--link); outline-offset: 1px; border-radius: 50%; }
+@media (pointer: coarse) { .switch { width: 44px; height: 44px; } }
+
+/* Introduction */
+.name { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: clamp(20px, 6vw, 56px); }
+.photo { flex: none; width: clamp(76px, 15vw, 104px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; background: var(--fill); }
+h1 { font-size: clamp(38px, 7vw, 52px); line-height: 1.08; font-weight: 600; letter-spacing: -0.022em; }
+h1 span { margin-left: 0.3em; font-size: 0.54em; font-weight: 400; letter-spacing: 0; color: var(--gray); white-space: nowrap; }
+.intro p { margin-top: 20px; font-size: clamp(18px, 2.6vw, 21px); line-height: 1.5; text-wrap: pretty; }
+.intro .name + p { margin-top: 28px; }
+.intro .contact { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 28px; font-size: 17px; }
+
+/* A shallow horizon line with one satellite above it */
+.horizon { display: block; width: 100%; height: auto; margin-top: clamp(36px, 6vw, 56px); overflow: visible; }
+.horizon path { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.horizon .satellite { stroke: var(--link); stroke-width: 6; stroke-linecap: round; }
+
+/* Publications and education share one grid: year on the left, content on the right */
+h2 { margin-top: clamp(40px, 6vw, 56px); font-size: 28px; line-height: 1.15; font-weight: 600; letter-spacing: -0.018em; }
+.row { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 0 24px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.row h3 { font-size: 17px; font-weight: 400; color: var(--gray); }
+ul { list-style: none; }
+li + li { margin-top: 28px; }
+.title, .degree { font-weight: 600; line-height: 1.4; text-wrap: pretty; }
+.authors { margin-top: 4px; font-size: 15px; color: var(--gray); }
+.authors b { font-weight: 600; color: var(--ink); }
+.place { margin-top: 4px; font-size: 15px; color: var(--gray); }
+.place span { display: inline-block; }
+.venue { display: flex; flex-wrap: wrap; column-gap: 16px; margin-top: 4px; font-size: 15px; }
+
+/* Accepted, not yet published */
+.forthcoming, .forthcoming .authors b { color: var(--gray); }
+
+.note, footer { font-size: 14px; color: var(--gray); }
+.note { margin-top: 28px; padding-left: 128px; }
+footer { margin-top: clamp(56px, 8vw, 80px); }
+
+@media (max-width: 600px) {
+  h1 { font-size: min(34px, 9.4vw); white-space: nowrap; }
+  h1 span { display: block; margin: 6px 0 0; }
+  .row { display: block; }
+  .row h3 { margin-bottom: 8px; }
+  .note { padding-left: 0; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<div class="switches">
+  <a class="switch en" href="#zh" hreflang="zh-Hans" lang="zh-Hans" title="切换到中文" aria-label="切换到中文">中</a>
+  <a class="switch zh" href="#en" hreflang="en" lang="en" title="Switch to English" aria-label="Switch to English">EN</a>
+  <button class="switch" id="theme" type="button"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</div>
+
+<header class="intro">
+  <div class="name">
+    <h1 class="en">Weibo Wang <span lang="zh-Hans">王炜博</span></h1>
+    <h1 class="zh">王炜博 <span lang="en">Weibo Wang</span></h1>
+    <img class="photo" src="photo.jpg" width="104" height="104" alt="A white and brown cat looking up">
+  </div>
+  <p class="en">I am a PhD student at the School of Computer Science, Shanghai Jiao Tong University, and Shanghai Innovation Institute, advised by <a href="https://www.cs.sjtu.edu.cn/~linghe.kong/">Prof.&nbsp;Linghe&nbsp;Kong</a>.</p>
+  <p class="zh">我是上海交通大学计算机学院和上海创智学院的博士生，导师是<a href="https://www.cs.sjtu.edu.cn/~linghe.kong/">孔令和教授</a>。</p>
+  <p class="en">I work on wireless networking for low Earth orbit satellites. Most of my papers are about satellite IoT: how small devices and simple ground stations can receive low-power LoRa signals when they arrive very weak, or when several satellites transmit at once.</p>
+  <p class="zh">我研究低轨卫星的无线网络。论文大多关于卫星物联网：低功耗的 LoRa 信号传到地面时已经很弱，或者几颗卫星同时发射时，小型设备和简单的地面站怎样把信号收下来。</p>
+  <p class="contact">
+    <a href="mailto:napolione@sjtu.edu.cn">napolione@sjtu.edu.cn</a>
+  </p>
+  <svg class="horizon" viewBox="0 0 736 40" aria-hidden="true"><path d="M0 39Q368 7 736 39"/><path class="satellite" d="M552 13h.01"/></svg>
+</header>
+
+<section aria-labelledby="publications">
+  <h2 id="publications"><span class="en">Publications</span><span class="zh">论文</span></h2>
+
+  <div class="row">
+    <h3>2027</h3>
+    <ul>
+      <li class="forthcoming">
+        <p class="title">MandoRa: Multi-Dimensional Feature-Based Concurrent Satellite-IoT Transmissions with Single-Antenna Ground Stations</p>
+        <p class="authors"><b>Weibo&nbsp;Wang</b>, Xiong&nbsp;Wang, Linghe&nbsp;Kong, Zimo&nbsp;Liao, Hao&nbsp;Pan, Yimin&nbsp;Zhao, Shiyuan&nbsp;Li, Wei&nbsp;Jiang</p>
+        <p class="venue"><span class="en">IEEE INFOCOM 2027, to appear</span><span class="zh">IEEE INFOCOM 2027，已录用，待发表</span></p>
+      </li>
+      <li>
+        <p class="title">SatBackscatter: Empowering Backscatter with LoRa Signals from LEO Satellites</p>
+        <p class="authors">Hong&nbsp;Tang, Xiong&nbsp;Wang, Yimin&nbsp;Zhao, <b>Weibo&nbsp;Wang</b>, Linghe&nbsp;Kong, Guihai&nbsp;Chen</p>
+        <p class="venue">IEEE Transactions on Mobile Computing, vol.&nbsp;26, no.&nbsp;1, 2027 <a href="https://doi.org/10.1109/TMC.2026.3737115"><span class="en">Paper</span><span class="zh">原文</span></a></p>
+      </li>
+    </ul>
+  </div>
+
+  <div class="row">
+    <h3>2026</h3>
+    <ul>
+      <li>
+        <p class="title">CommSAR: Enabling Bidirectional Communication in SAR Imaging Satellites via Shared Waveform</p>
+        <p class="authors">Yimin&nbsp;Zhao, Zhenning&nbsp;Li, Hao&nbsp;Pan, Hua&nbsp;Li, Minhao&nbsp;Cui, Jie&nbsp;Xiong, Yihai&nbsp;Wei, Yang&nbsp;Liu, Haonan&nbsp;Zhao, Mohan&nbsp;Zhang, <b>Weibo&nbsp;Wang</b>, Guihai&nbsp;Chen, Kaiyu&nbsp;Liu, Linghe&nbsp;Kong</p>
+        <p class="venue">ACM SIGCOMM 2026 <a href="https://doi.org/10.1145/3789240.3829144"><span class="en">Paper</span><span class="zh">原文</span></a></p>
+      </li>
+      <li>
+        <p class="title">Toward Constellation-Scale LoRa Networks: Blind Coherent Combining over Multi-Link Satellite-IoT Systems</p>
+        <p class="authors"><b>Weibo&nbsp;Wang</b>*, Yimin&nbsp;Zhao*, Xiong&nbsp;Wang, Linghe&nbsp;Kong, Jiadi&nbsp;Yu, Shiyuan&nbsp;Li, Wei&nbsp;Jiang, Yifei&nbsp;Zhu, Chong&nbsp;He, Guihai&nbsp;Chen</p>
+        <p class="venue">IEEE Transactions on Networking, vol.&nbsp;34, 2026 <a href="https://doi.org/10.1109/TON.2026.3705238"><span class="en">Paper</span><span class="zh">原文</span></a></p>
+      </li>
+    </ul>
+  </div>
+
+  <div class="row">
+    <h3>2025</h3>
+    <ul>
+      <li>
+        <p class="title">B²LoRa: Boosting LoRa Transmission for Satellite-IoT Systems with Blind Coherent Combining</p>
+        <p class="authors">Yimin&nbsp;Zhao*, <b>Weibo&nbsp;Wang</b>*, Xiong&nbsp;Wang, Linghe&nbsp;Kong, Jiadi&nbsp;Yu, Yifei&nbsp;Zhu, Shiyuan&nbsp;Li, Chong&nbsp;He, Guihai&nbsp;Chen</p>
+        <p class="venue">ACM MobiCom 2025 <a href="https://doi.org/10.1145/3680207.3723463"><span class="en">Paper</span><span class="zh">原文</span></a> <a href="https://arxiv.org/abs/2505.24140">arXiv</a></p>
+      </li>
+      <li>
+        <p class="title">Fusion of Heterogeneous Industrial Wireless Networks: A Survey</p>
+        <p class="authors">Jiale&nbsp;Lei, Piao&nbsp;Jiang, Linghe&nbsp;Kong, Chi&nbsp;Xu, Chenren&nbsp;Xu, Kai&nbsp;Lin, Yueping&nbsp;Cai, Yanzhao&nbsp;Su, Weiping&nbsp;Ding, Zhen&nbsp;Wang, Bangyu&nbsp;Li, Xiaoguang&nbsp;Chen, Feng&nbsp;Gao, <b>Weibo&nbsp;Wang</b>, Jiadi&nbsp;Yu</p>
+        <p class="venue">Computer Networks, vol.&nbsp;257, 2025 <a href="https://doi.org/10.1016/j.comnet.2024.110929"><span class="en">Paper</span><span class="zh">原文</span></a></p>
+      </li>
+    </ul>
+  </div>
+
+  <p class="note"><span class="en">* These authors contributed equally.</span><span class="zh">* 共同第一作者</span></p>
+</section>
+
+<section aria-labelledby="education">
+  <h2 id="education"><span class="en">Education</span><span class="zh">学术经历</span></h2>
+  <div class="row">
+    <h3><span class="en">2025–present</span><span class="zh">2025 年至今</span></h3>
+    <div class="en">
+      <p class="degree">PhD student</p>
+      <p class="place"><span>School of Computer Science, Shanghai Jiao Tong University;</span> <span>Shanghai Innovation Institute</span></p>
+    </div>
+    <div class="zh">
+      <p class="degree">博士研究生</p>
+      <p class="place">上海交通大学计算机学院、上海创智学院</p>
+    </div>
+  </div>
+  <div class="row">
+    <h3>2021–2025</h3>
+    <div class="en">
+      <p class="degree">Bachelor’s degree in Electrical Engineering</p>
+      <p class="place">School of Electronic Information and Electrical Engineering, Shanghai Jiao Tong University</p>
+    </div>
+    <div class="zh">
+      <p class="degree">本科，电气工程</p>
+      <p class="place">上海交通大学电子信息与电气工程学院</p>
+    </div>
+  </div>
+</section>
+
+<footer><span class="en">Last updated January 2027</span><span class="zh">最后更新：2027 年 1 月</span></footer>
+
+</main>
+<script>
+{
+  const root = document.documentElement;
+  const themeButton = document.getElementById('theme');
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+
+  /* The address decides the language: adding #zh to the link opens the Chinese version directly */
+  const showLanguage = () => {
+    const zh = location.hash === '#zh';
+    root.lang = zh ? 'zh-Hans' : 'en';
+    document.title = zh ? '王炜博' : 'Weibo Wang';
+    themeButton.title = zh ? '切换浅色和深色' : 'Switch between light and dark';
+    themeButton.setAttribute('aria-label', themeButton.title);
+  };
+  addEventListener('hashchange', showLanguage);
+  showLanguage();
+
+  themeButton.addEventListener('click', () => {
+    const current = root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+    root.dataset.theme = current === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+  });
+}
+</script>
+</body>
+</html>
